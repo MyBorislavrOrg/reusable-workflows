@@ -1,0 +1,25 @@
+---
+
+name: Conventional Commits PR Check
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: "The branch to trigger the workflow on"
+        required: true
+        type: string
+
+permissions:
+  pull-requests: read
+jobs:
+  build:
+    name: Conventional Commits
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 #v5.0.0
+        with:
+          persist-credentials: false
+          ref: ${{ inputs.ref }}
+
+      - uses: webiny/action-conventional-commits@7f91b1595ca1951cdb671ddc9f07a49081ec5b69 #v1.4.2

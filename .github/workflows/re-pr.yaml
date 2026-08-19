@@ -44,3 +44,40 @@ jobs:
     with:
       ref: ${{ inputs.branch }}
       base-ref: ${{ inputs.base-branch }}
+
+  link-checker:
+    permissions:
+      contents: read
+      # To report GitHub Actions status checks
+      statuses: write
+    secrets: inherit
+    uses: myborislavrorg/reusable-workflows/.github/workflows/re-link-checker.yaml@main
+    with:
+      ref: ${{ inputs.branch }}
+
+  pr-assigner:
+    permissions:
+      pull-requests: write
+      contents: read
+    secrets: inherit
+    uses: myborislavrorg/reusable-workflows/.github/workflows/re-pr-assigner.yaml@main
+    with:
+      ref: ${{ inputs.branch }}
+
+  pr-conventional-commits:
+    permissions:
+      pull-requests: read
+      contents: read
+    secrets: inherit
+    uses: myborislavrorg/reusable-workflows/.github/workflows/re-pr-conventional-commits.yaml@main
+    with:
+      ref: ${{ inputs.branch }}
+
+  pr-lint-title:
+    permissions:
+      pull-requests: read
+      contents: read
+    secrets: inherit
+    uses: myborislavrorg/reusable-workflows/.github/workflows/re-pr-lint-title.yaml@main
+    with:
+      ref: ${{ inputs.branch }}
