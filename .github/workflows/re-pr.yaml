@@ -28,7 +28,7 @@ jobs:
       issues: write
     secrets: inherit
     if: ${{ inputs.type == 'opened' || inputs.type == 'synchronize' || inputs.type == 'reopened' }}
-    uses: myborislavrorg/qubership-kafka-tests/.github/workflows/re-automatic-pr-labeler.yaml@main
+    uses: myborislavrorg/reusable-workflows/.github/workflows/re-automatic-pr-labeler.yaml@main
     with:
       pr_number: ${{ inputs.pr_number }}
       ref: ${{ inputs.branch }}
@@ -40,7 +40,7 @@ jobs:
       # To report GitHub Actions status checks
       statuses: write
     secrets: inherit
-    uses: myborislavrorg/qubership-kafka-tests/.github/workflows/re-super-linter.yaml@main
+    uses: myborislavrorg/reusable-workflows/.github/workflows/re-super-linter.yaml@main
     with:
       ref: ${{ inputs.branch }}
       base-ref: ${{ inputs.base-branch }}
